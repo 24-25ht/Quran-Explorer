@@ -1,6 +1,6 @@
-# v5.0 Spec Pack — Response Only
+# v5.0 Build Spec — plan.md
 
-Status: `git status --porcelain` returns 0 lines. I created and edited no files. The two specs below are the only deliverable. Context lock: v4.0 / Gen-4 stays abandoned. The baseline is v3.5 (Build 25). The build target is **Gemini 4 Hydrogen in Google AI Studio**.
+This spec lives in `docs/v5/plan.md`. Its companion defect ledger lives in `docs/v5/bug_fix.md`. Both files are on `main` of `24-25ht/Quran-Explorer`. Context lock: v4.0 / Gen-4 stays abandoned. The baseline is v3.5 (Build 25). The build target is **Gemini 4 Hydrogen in Google AI Studio**.
 
 ---
 
