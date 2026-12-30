@@ -1,0 +1,301 @@
+/* v5.0 Listen, Library, Search & Settings */
+
+.search-bar-wrap {
+  padding-block: var(--sp-2);
+}
+
+.search-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.search-hit {
+  width: 100%;
+  padding-block: var(--sp-3);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  text-align: start;
+}
+
+.search-hit-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.search-hit-ar {
+  width: 100%;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-leaf);
+  font-size: 20px;
+  line-height: 1.75;
+}
+
+.search-hit-trans {
+  font-family: var(--font-translation);
+  font-size: var(--text-secondary);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.search-hit mark {
+  background: var(--paper-wash);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Listen & Player */
+.player-now {
+  padding-block: var(--sp-4);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.player-scrubber {
+  width: 100%;
+  accent-color: var(--accent);
+  min-height: 44px;
+}
+
+.chip-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.chip-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--sp-3);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-input);
+  font-size: var(--text-secondary);
+  color: var(--ink);
+}
+
+.chip-btn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Settings preview & Tajweed legend */
+.arabic-sample-line {
+  padding-block: var(--sp-3);
+  border-bottom: var(--hairline) solid var(--rule);
+  direction: rtl;
+  text-align: center;
+  font-family: var(--font-leaf);
+  font-size: var(--arabic-size);
+  line-height: var(--arabic-leading);
+}
+
+.tajweed-legend-row {
+  padding-block: var(--sp-2);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.tajweed-sample-ar {
+  font-family: var(--font-leaf);
+  font-size: 22px;
+  direction: rtl;
+}
+
+.tj-rule-ghunnah { color: var(--tj-ghunnah); }
+.tj-rule-ikhfa { color: var(--tj-ikhfa); }
+.tj-rule-idgham { color: var(--tj-idgham); }
+.tj-rule-qalqalah { color: var(--tj-qalqalah); }
+.tj-rule-madd { color: var(--tj-madd); }
+.tj-rule-lam { color: var(--tj-lam); }
+
+/* Library Progress Track */
+.job-track {
+  width: 100%;
+  height: 2px;
+  background: var(--rule);
+  margin-top: var(--sp-2);
+}
+
+.job-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* v5.5 Persistent Legacy Audio Bar (Ayah-by-Ayah mode only) */
+.legacy-audio-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--z-page-mark);
+  padding: var(--sp-2) var(--sp-3) calc(var(--safe-bottom) + var(--sp-2));
+  background: var(--paper-raised);
+  border-top: var(--hairline) solid var(--gold);
+  box-shadow: var(--sheet-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legacy-audio-bar[hidden] {
+  display: none;
+}
+
+.legacy-bar-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.legacy-bar-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.legacy-bar-title {
+  font-size: var(--text-secondary);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legacy-bar-sub {
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legacy-bar-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: var(--hairline) solid var(--gold);
+  background: var(--paper-wash);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.legacy-bar-close {
+  flex-shrink: 0;
+}
+
+.legacy-bar-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.legacy-bar-scrub {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 28px;
+  accent-color: var(--accent);
+}
+
+.legacy-bar-time {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.legacy-bar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1);
+}
+
+.legacy-bar-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding-inline: var(--sp-4);
+  flex: 1 1 auto;
+  max-width: 168px;
+}
+
+.legacy-bar-stop {
+  color: var(--accent);
+}
+
+#place-leaf.has-audio-bar .surah-mode-stream {
+  padding-bottom: calc(var(--safe-bottom) + 184px);
+}
+
+/* Audio Controls modal & Surah header Play+Stop row */
+.ayah-surah-play-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.ayah-surah-play-row .ayah-surah-play {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ayah-surah-stop {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: var(--sp-3);
+  min-height: 44px;
+}
+
+.ac-range-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.ac-range-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ac-ayah-num {
+  width: 78px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.ac-full-select {
+  width: 100%;
+}
+
+.ac-modal-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+

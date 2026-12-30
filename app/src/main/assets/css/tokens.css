@@ -1,0 +1,257 @@
+/* v5.5 Design Tokens — ONLY file containing hex color definitions.
+   Orthogonal Matrix: data-polarity (light|dark) x data-surface (6) x data-accent (6) */
+
+:root {
+  /* Default: Sepia Light + Terracotta */
+  --paper: #E9DFC9;
+  --paper-raised: #F1E8D6;
+  --paper-sunken: #DFD2B8;
+  --ink: #2A2117;
+  --ink-muted: #5E4F39;
+  --rule: #C8B693;
+  --accent: #8E3A22;
+  --accent-ink: #FCF8F0;
+  --accent-glow: rgba(142, 58, 34, 0.32);
+  --paper-wash: rgba(142, 58, 34, 0.11);
+  --gold: #7A5A22;
+  --scrim: rgba(20, 16, 11, 0.52);
+  --sheet-shadow: 0 -6px 24px rgba(18, 16, 13, 0.22);
+  --card-shadow: 0 2px 10px rgba(24, 19, 13, 0.08);
+  --brand-glow: rgba(122, 90, 34, 0.18);
+
+  /* Tajweed palette (Light >= 4.5:1) */
+  --tj-ghunnah: #7D330A;
+  --tj-ikhfa: #7D1836;
+  --tj-idgham: #14543D;
+  --tj-qalqalah: #13496E;
+  --tj-madd: #52287A;
+  --tj-lam: #54493A;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* Radii & Hairline */
+  --radius-page: 0px;
+  --radius-sheet: 22px;
+  --radius-card: 14px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --hairline: 1px;
+
+  /* Strictly ordered z-index layers */
+  --z-leaf: 0;
+  --z-page-mark: 10;
+  --z-reveal: 20;
+  --z-scrim: 30;
+  --z-sheet: 31;
+  --z-dialog: 40;
+  --z-toast: 50;
+
+  /* Motion */
+  --dur-press: 120ms;
+  --dur-reveal-in: 180ms;
+  --dur-reveal-out: 140ms;
+  --dur-sheet: 220ms;
+  --dur-turn: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Safe area insets injected by native bridge */
+  --safe-top: 0px;
+  --safe-right: 0px;
+  --safe-bottom: 0px;
+  --safe-left: 0px;
+
+  /* Typography */
+  --font-leaf: 'UthmanicHafs', 'Amiri', serif;
+  --font-ornament: 'Amiri', serif;
+  --font-ui: 'IBMPlexSans', 'NotoSerifBengali', sans-serif;
+  --font-translation: 'SourceSerif4', 'NotoSerifBengali', serif;
+  --font-bn: 'NotoSerifBengali', 'IBMPlexSans', sans-serif;
+  --font-ur: 'NotoNastaliqUrdu', 'Amiri', serif;
+
+  --arabic-size: 28px;
+  --arabic-leading: 1.85;
+  --translation-size: 16px;
+  --tafsir-size: 16px;
+  --text-body: 16px;
+  --text-secondary: 14px;
+  --text-meta: 12px;
+}
+
+/* ==================== POLARITY: LIGHT SURFACES ==================== */
+[data-polarity="light"][data-surface="sepia"] {
+  --paper: #E9DFC9;
+  --paper-raised: #F3EBDC;
+  --paper-sunken: #DED1B5;
+  --ink: #2A2117;
+  --ink-muted: #5E4F39;
+  --rule: #C8B693;
+  --gold: #7A5A22;
+}
+
+[data-polarity="light"][data-surface="dry-leaf"] {
+  --paper: #E3DAC2;
+  --paper-raised: #EDE5CF;
+  --paper-sunken: #D4C8A9;
+  --ink: #2C2719;
+  --ink-muted: #5E563B;
+  --rule: #BEB08C;
+  --gold: #736023;
+}
+
+[data-polarity="light"][data-surface="ivory"] {
+  --paper: #F7F3EA;
+  --paper-raised: #FFFFFF;
+  --paper-sunken: #ECE5D8;
+  --ink: #1B1815;
+  --ink-muted: #62584B;
+  --rule: #D7CEBE;
+  --gold: #8A6A2E;
+}
+
+[data-polarity="light"][data-surface="sandstone"] {
+  --paper: #EFE4D6;
+  --paper-raised: #F7EFE5;
+  --paper-sunken: #E3D3BE;
+  --ink: #2B1F1A;
+  --ink-muted: #685046;
+  --rule: #D1BAA8;
+  --gold: #8C5A2B;
+}
+
+[data-polarity="light"][data-surface="sage"] {
+  --paper: #E6ECE4;
+  --paper-raised: #F0F5EE;
+  --paper-sunken: #D7E1D4;
+  --ink: #1B261E;
+  --ink-muted: #4D5E51;
+  --rule: #BCC9BA;
+  --gold: #6A632B;
+}
+
+[data-polarity="light"][data-surface="slate"] {
+  --paper: #EAEFF4;
+  --paper-raised: #F4F7FA;
+  --paper-sunken: #DAE2EA;
+  --ink: #1A232E;
+  --ink-muted: #4F5E70;
+  --rule: #C2CDD9;
+  --gold: #7A6330;
+}
+
+/* ==================== POLARITY: DARK SURFACES ==================== */
+[data-polarity="dark"] {
+  --scrim: rgba(4, 4, 3, 0.72);
+  --sheet-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.34);
+  --brand-glow: rgba(201, 164, 91, 0.24);
+  --tj-ghunnah: #F0A85B;
+  --tj-ikhfa: #F28B9E;
+  --tj-idgham: #66D1A5;
+  --tj-qalqalah: #72B8E8;
+  --tj-madd: #C49DF0;
+  --tj-lam: #AEA392;
+}
+
+[data-polarity="dark"][data-surface="sepia"] {
+  --paper: #1B150E;
+  --paper-raised: #261E14;
+  --paper-sunken: #120E09;
+  --ink: #EFE3CE;
+  --ink-muted: #BBA88B;
+  --rule: #463827;
+  --gold: #CFA85E;
+}
+
+[data-polarity="dark"][data-surface="dry-leaf"] {
+  --paper: #191810;
+  --paper-raised: #242317;
+  --paper-sunken: #11100A;
+  --ink: #ECE5CE;
+  --ink-muted: #B6AD8E;
+  --rule: #42402C;
+  --gold: #C7B264;
+}
+
+[data-polarity="dark"][data-surface="ivory"] {
+  --paper: #12110F;
+  --paper-raised: #1C1B18;
+  --paper-sunken: #0B0A09;
+  --ink: #F2EDE4;
+  --ink-muted: #B2AAA0;
+  --rule: #393530;
+  --gold: #C9A45B;
+}
+
+[data-polarity="dark"][data-surface="sandstone"] {
+  --paper: #1D1411;
+  --paper-raised: #291C18;
+  --paper-sunken: #130C0A;
+  --ink: #F2E3DB;
+  --ink-muted: #C2A496;
+  --rule: #4A352E;
+  --gold: #D39E63;
+}
+
+[data-polarity="dark"][data-surface="sage"] {
+  --paper: #111814;
+  --paper-raised: #1A241E;
+  --paper-sunken: #0B100D;
+  --ink: #E2ECE4;
+  --ink-muted: #9CB2A2;
+  --rule: #304237;
+  --gold: #C2B066;
+}
+
+[data-polarity="dark"][data-surface="slate"] {
+  --paper: #0F151D;
+  --paper-raised: #18212D;
+  --paper-sunken: #0A0E14;
+  --ink: #E3ECF5;
+  --ink-muted: #9FB0C4;
+  --rule: #2D3B4D;
+  --gold: #C9AD67;
+}
+
+/* ==================== ACCENTS: LIGHT ==================== */
+[data-polarity="light"][data-accent="terracotta"] { --accent: #8E3A22; --accent-ink: #FCF8F0; --accent-glow: rgba(142, 58, 34, 0.30); --paper-wash: rgba(142, 58, 34, 0.11); }
+[data-polarity="light"][data-accent="emerald"]    { --accent: #1B6448; --accent-ink: #F6FBF8; --accent-glow: rgba(27, 100, 72, 0.28); --paper-wash: rgba(27, 100, 72, 0.11); }
+[data-polarity="light"][data-accent="sapphire"]   { --accent: #1C4E7A; --accent-ink: #F6FAFD; --accent-glow: rgba(28, 78, 122, 0.28); --paper-wash: rgba(28, 78, 122, 0.11); }
+[data-polarity="light"][data-accent="gold"]       { --accent: #85601A; --accent-ink: #FCF9F2; --accent-glow: rgba(133, 96, 26, 0.30); --paper-wash: rgba(133, 96, 26, 0.12); }
+[data-polarity="light"][data-accent="plum"]       { --accent: #6D2E54; --accent-ink: #FCF7FA; --accent-glow: rgba(109, 46, 84, 0.28); --paper-wash: rgba(109, 46, 84, 0.11); }
+[data-polarity="light"][data-accent="teal"]       { --accent: #166066; --accent-ink: #F5FBFB; --accent-glow: rgba(22, 96, 102, 0.28); --paper-wash: rgba(22, 96, 102, 0.11); }
+
+/* ==================== ACCENTS: DARK ==================== */
+[data-polarity="dark"][data-accent="terracotta"]  { --accent: #DF9478; --accent-ink: #1A110C; --accent-glow: rgba(223, 148, 120, 0.36); --paper-wash: rgba(223, 148, 120, 0.14); }
+[data-polarity="dark"][data-accent="emerald"]     { --accent: #6BD0A2; --accent-ink: #0C1A13; --accent-glow: rgba(107, 208, 162, 0.34); --paper-wash: rgba(107, 208, 162, 0.14); }
+[data-polarity="dark"][data-accent="sapphire"]    { --accent: #7AB6EB; --accent-ink: #0B1520; --accent-glow: rgba(122, 182, 235, 0.34); --paper-wash: rgba(122, 182, 235, 0.14); }
+[data-polarity="dark"][data-accent="gold"]        { --accent: #DFB864; --accent-ink: #1B1408; --accent-glow: rgba(223, 184, 100, 0.36); --paper-wash: rgba(223, 184, 100, 0.14); }
+[data-polarity="dark"][data-accent="plum"]        { --accent: #DF98C3; --accent-ink: #1C0F17; --accent-glow: rgba(223, 152, 195, 0.34); --paper-wash: rgba(223, 152, 195, 0.14); }
+[data-polarity="dark"][data-accent="teal"]        { --accent: #6FD0D4; --accent-ink: #09191A; --accent-glow: rgba(111, 208, 212, 0.34); --paper-wash: rgba(111, 208, 212, 0.14); }
+
+/* Preview swatch metadata classes (zero hex outside tokens.css) */
+.swatch-surface-sepia[data-p="light"]     { background: #E9DFC9; color: #2A2117; border-color: #C8B693; }
+.swatch-surface-dry-leaf[data-p="light"]  { background: #E3DAC2; color: #2C2719; border-color: #BEB08C; }
+.swatch-surface-ivory[data-p="light"]     { background: #F7F3EA; color: #1B1815; border-color: #D7CEBE; }
+.swatch-surface-sandstone[data-p="light"] { background: #EFE4D6; color: #2B1F1A; border-color: #D1BAA8; }
+.swatch-surface-sage[data-p="light"]      { background: #E6ECE4; color: #1B261E; border-color: #BCC9BA; }
+.swatch-surface-slate[data-p="light"]     { background: #EAEFF4; color: #1A232E; border-color: #C2CDD9; }
+.swatch-surface-sepia[data-p="dark"]      { background: #1B150E; color: #EFE3CE; border-color: #463827; }
+.swatch-surface-dry-leaf[data-p="dark"]   { background: #191810; color: #ECE5CE; border-color: #42402C; }
+.swatch-surface-ivory[data-p="dark"]      { background: #12110F; color: #F2EDE4; border-color: #393530; }
+.swatch-surface-sandstone[data-p="dark"]  { background: #1D1411; color: #F2E3DB; border-color: #4A352E; }
+.swatch-surface-sage[data-p="dark"]       { background: #111814; color: #E2ECE4; border-color: #304237; }
+.swatch-surface-slate[data-p="dark"]      { background: #0F151D; color: #E3ECF5; border-color: #2D3B4D; }
+
+.swatch-accent-terracotta { background: #A23B28; }
+.swatch-accent-emerald    { background: #1F7A57; }
+.swatch-accent-sapphire   { background: #236299; }
+.swatch-accent-gold       { background: #A87A24; }
+.swatch-accent-plum       { background: #8A3A6A; }
+.swatch-accent-teal       { background: #1D7C84; }

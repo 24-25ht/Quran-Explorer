@@ -1,0 +1,200 @@
+/* v5.0 Base Typography, Fonts, Reset & Accessibility */
+
+@font-face {
+  font-family: 'UthmanicHafs';
+  src: url('/res/font/uthmanic_hafs.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  src: url('/res/font/amiri.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBMPlexSans';
+  src: url('/res/font/ibm_plex_sans.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SourceSerif4';
+  src: url('/res/font/source_serif_4.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NotoSerifBengali';
+  src: url('/res/font/noto_serif_bengali.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NotoNastaliqUrdu';
+  src: url('/res/font/noto_nastaliq_urdu.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IndoPakNastaleeq';
+  src: url('/res/font/indopak_nastaleeq.ttf') format('truetype');
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+html[lang="bn"] body {
+  font-family: var(--font-bn);
+}
+
+html[lang="ur"] body {
+  font-family: var(--font-ur);
+  line-height: 1.85;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity var(--dur-press) var(--ease-out);
+}
+
+button:active {
+  opacity: 0.72;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.btn-line,
+.btn-accent,
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding-inline: var(--sp-3);
+  border-radius: var(--radius-input);
+  font-size: var(--text-secondary);
+  font-weight: 500;
+}
+
+.btn-line {
+  border: var(--hairline) solid var(--rule);
+  color: var(--ink);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-text {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-inline: var(--sp-2);
+  font-size: var(--text-secondary);
+  color: var(--accent);
+}
+
+.icon-btn {
+  padding-inline: 0;
+  color: var(--ink);
+}
+
+.input-line {
+  width: 100%;
+  min-height: 44px;
+  padding-block: var(--sp-2);
+  padding-inline: var(--sp-1);
+  border-bottom: var(--hairline) solid var(--rule);
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.input-line:focus {
+  border-bottom-color: var(--accent);
+  outline: none;
+}
+
+.select-line {
+  min-height: 44px;
+  padding-inline: var(--sp-3);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-input);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-size: var(--text-secondary);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}

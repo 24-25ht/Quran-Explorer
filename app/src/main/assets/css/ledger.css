@@ -1,0 +1,188 @@
+/* v5.0 The Ledger: Prayer Timeline (Now Thread), Area Setup, Local Tracker */
+
+.ledger-head {
+  padding-block: var(--sp-3);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.ledger-place {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ledger-meta {
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* The Now Thread vertical timeline */
+.now-thread {
+  position: relative;
+  margin-top: var(--sp-4);
+  padding-inline-start: var(--sp-5);
+  border-inline-start: var(--hairline) solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.prayer-moment {
+  position: relative;
+  min-height: 52px;
+  padding-block: var(--sp-3);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.prayer-moment::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--sp-5) - 4px);
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: var(--hairline) solid var(--ink-muted);
+  transform: translateY(-50%);
+}
+
+.prayer-moment.is-next {
+  color: var(--accent);
+}
+
+.prayer-moment.is-next::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  width: 9px;
+  height: 9px;
+  inset-inline-start: calc(-1 * var(--sp-5) - 5px);
+}
+
+.prayer-moment.is-sunrise {
+  min-height: 44px;
+  color: var(--ink-muted);
+}
+
+.prayer-moment-names {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.prayer-ar {
+  font-family: var(--font-ornament);
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.prayer-time-col {
+  text-align: end;
+}
+
+.prayer-time {
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.prayer-countdown {
+  font-size: var(--text-meta);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.now-thread-line {
+  position: relative;
+  height: 2px;
+  background: var(--accent);
+  margin-block: -1px;
+}
+
+.now-thread-badge {
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--sp-5) - 4px);
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ledger-more-row {
+  padding-block: var(--sp-3);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.tracker-row {
+  width: 100%;
+  min-height: 48px;
+  padding-block: var(--sp-2);
+  border-bottom: var(--hairline) solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tracker-check {
+  width: 20px;
+  height: 20px;
+  border: var(--hairline) solid var(--ink-muted);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tracker-row.is-done .tracker-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.seven-days {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--sp-4);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.day-dot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--text-meta);
+  color: var(--ink-muted);
+}
+
+.day-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: var(--hairline) solid var(--rule);
+}
+
+.day-dot.is-partial {
+  background: var(--paper-wash);
+  border-color: var(--accent);
+}
+
+.day-dot.is-full {
+  background: var(--accent);
+  border-color: var(--accent);
+}

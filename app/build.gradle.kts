@@ -17,8 +17,8 @@ android {
     applicationId = "com.aistudio.quranexplorer.offline"
     minSdk = 24
     targetSdk = 35
-    versionCode = 25
-    versionName = "3.5"
+    versionCode = 30
+    versionName = "5.5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

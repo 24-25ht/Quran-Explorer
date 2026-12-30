@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color as AndroidColor
 import android.location.Geocoder
 import android.location.Location
@@ -46,10 +47,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
@@ -79,7 +79,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import com.example.ui.theme.AlabasterBg
@@ -109,11 +111,21 @@ import org.json.JSONObject
 
 private const val PREFS_NAME = "quran_explorer_prefs"
 private const val KEY_THEME_MODE = "theme_mode"
+private const val KEY_V4_THEME_INIT = "v4_theme_default_initialized"
 
 class MainActivity : ComponentActivity() {
 
   private var webView: WebView? = null
   private val mainHandler = Handler(Looper.getMainLooper())
+  private var onNativeThemeSync: ((String) -> Unit)? = null
+
+  private fun isSystemNightMode(config: Configuration = resources.configuration): Boolean {
+    return (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+  }
+
+  private fun resolveSepiaDefault(config: Configuration = resources.configuration): String {
+    return if (isSystemNightMode(config)) "sepia-dark" else "sepia-light"
+  }
   private val geocodeExecutor = Executors.newSingleThreadExecutor()
 
   private var activeCancellationSignal: CancellationSignal? = null
@@ -128,22 +140,16 @@ class MainActivity : ComponentActivity() {
     if (isFinishing || isDestroyed) return
     val isLight = mode == "light" || mode == "sepia-light"
     val hex = when (mode) {
-      "light" -> "#F3EFE6"
-      "sepia-light" -> "#EFE4CA"
-      "sepia-dark" -> "#15120F"
-      else -> "#070C10"
-    }
-    val barHex = when (mode) {
-      "light" -> "#FFFFFF"
-      "sepia-light" -> "#FAF2DE"
-      "sepia-dark" -> "#1B1713"
-      else -> "#0D151C"
+      "light" -> "#F6F0E4"
+      "sepia-light" -> "#E9DFC9"
+      else -> "#12100D"
     }
     try {
       val parsedBg = AndroidColor.parseColor(hex)
-      val parsedBar = AndroidColor.parseColor(barHex)
-      window.statusBarColor = parsedBar
-      window.navigationBarColor = parsedBar
+      @Suppress("DEPRECATION")
+      window.statusBarColor = AndroidColor.TRANSPARENT
+      @Suppress("DEPRECATION")
+      window.navigationBarColor = AndroidColor.TRANSPARENT
       val insetsController = WindowCompat.getInsetsController(window, window.decorView)
       insetsController.isAppearanceLightStatusBars = isLight
       insetsController.isAppearanceLightNavigationBars = isLight
@@ -400,7 +406,17 @@ class MainActivity : ComponentActivity() {
     }
 
     val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    val initialThemeMode = prefs.getString(KEY_THEME_MODE, "dark") ?: "dark"
+    val storedTheme = prefs.getString(KEY_THEME_MODE, null)
+    val initialThemeMode = if (!prefs.getBoolean(KEY_V4_THEME_INIT, false) || storedTheme == null || storedTheme == "auto-sepia") {
+      val resolved = resolveSepiaDefault()
+      prefs.edit()
+        .putBoolean(KEY_V4_THEME_INIT, true)
+        .putString(KEY_THEME_MODE, resolved)
+        .apply()
+      resolved
+    } else {
+      storedTheme
+    }
     applyNativeSystemBars(initialThemeMode)
 
     val assetsHandler = WebViewAssetLoader.AssetsPathHandler(this)
@@ -427,19 +443,28 @@ class MainActivity : ComponentActivity() {
       } catch (_: Throwable) {
         null
       } ?: return null
-      val lowerPath = normalizedUri.path?.lowercase() ?: ""
-      if (lowerPath.endsWith(".ttf")) {
+      val lowerPath = (normalizedUri.path ?: "").lowercase(Locale.ENGLISH)
+      val explicitMime = when {
+        lowerPath.endsWith(".js") || lowerPath.endsWith(".mjs") -> "application/javascript"
+        lowerPath.endsWith(".json") -> "application/json"
+        lowerPath.endsWith(".css") -> "text/css"
+        lowerPath.endsWith(".ttf") -> "font/ttf"
+        lowerPath.endsWith(".woff2") -> "font/woff2"
+        lowerPath.endsWith(".svg") -> "image/svg+xml"
+        else -> null
+      }
+      if (explicitMime != null) {
         return try {
           val headers = (response.responseHeaders?.toMutableMap() ?: mutableMapOf()).apply {
             putIfAbsent("Access-Control-Allow-Origin", "*")
           }
           WebResourceResponse(
-            "font/ttf",
+            explicitMime,
             response.encoding ?: "UTF-8",
             200,
             "OK",
             headers,
-            response.data,
+            response.data
           )
         } catch (_: Throwable) {
           response
@@ -472,12 +497,15 @@ class MainActivity : ComponentActivity() {
 
     setContent {
       var activeThemeMode by remember { mutableStateOf(initialThemeMode) }
+      onNativeThemeSync = { newMode ->
+        activeThemeMode = newMode
+        applyNativeSystemBars(newMode)
+      }
       val isLightMode = activeThemeMode == "light" || activeThemeMode == "sepia-light"
       val outerBgColor = when (activeThemeMode) {
-        "light" -> AlabasterBg
-        "sepia-light" -> Color(0xFFEFE4CA)
-        "sepia-dark" -> EspressoSepiaBg
-        else -> ObsidianBg
+        "light" -> Color(0xFFF6F0E4)
+        "sepia-light" -> Color(0xFFE9DFC9)
+        else -> Color(0xFF12100D)
       }
 
       LaunchedEffect(activeThemeMode) {
@@ -485,21 +513,21 @@ class MainActivity : ComponentActivity() {
       }
 
       MyApplicationTheme(darkTheme = !isLightMode, dynamicColor = false) {
-        var webPageReady by remember { mutableStateOf(false) }
+        var webPageFinished by remember { mutableStateOf(false) }
+        var jsBootReady by remember { mutableStateOf(false) }
+        var safetyTimedOut by remember { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
           delay(1500)
-          webPageReady = true
+          safetyTimedOut = true
         }
 
-        val showSplash = !webPageReady
+        val showSplash = !safetyTimedOut && !(webPageFinished && jsBootReady)
 
         Box(
           modifier = Modifier
             .fillMaxSize()
             .background(outerBgColor)
-            .statusBarsPadding()
-            .navigationBarsPadding()
         ) {
           QuranWebView(
             initialThemeMode = initialThemeMode,
@@ -508,7 +536,8 @@ class MainActivity : ComponentActivity() {
               webView = wv
               applyNativeSystemBars(activeThemeMode)
             },
-            onPageReady = { webPageReady = true },
+            onPageReady = { webPageFinished = true },
+            onJsReady = { jsBootReady = true },
             onThemeModeChanged = { newMode ->
               activeThemeMode = newMode
               prefs.edit().putString(KEY_THEME_MODE, newMode).apply()
@@ -556,6 +585,15 @@ class MainActivity : ComponentActivity() {
     }
   }
 
+  override fun onConfigurationChanged(newConfig: Configuration) {
+    super.onConfigurationChanged(newConfig)
+    val isDark = isSystemNightMode(newConfig)
+    mainHandler.post {
+      val wv = webView ?: return@post
+      wv.evaluateJavascript("window.onNativeSystemNightModeChanged && window.onNativeSystemNightModeChanged($isDark);", null)
+    }
+  }
+
   override fun onDestroy() {
     cleanupLocationRequests()
     MediaPlaybackService.setActionListener(null)
@@ -577,15 +615,27 @@ class MainActivity : ComponentActivity() {
 }
 
 class AndroidThemeBridge(
-  private val onThemeUpdate: (String) -> Unit
+  private val onThemeUpdate: (String) -> Unit,
+  private val onQueryNightMode: () -> Boolean,
+  private val onAppReady: () -> Unit = {}
 ) {
   @JavascriptInterface
   fun setSystemTheme(mode: String) {
     val normalized = when (mode) {
       "light", "sepia-light", "sepia-dark", "dark" -> mode
-      else -> "dark"
+      else -> "sepia-dark"
     }
     onThemeUpdate(normalized)
+  }
+
+  @JavascriptInterface
+  fun isSystemDarkMode(): Boolean {
+    return onQueryNightMode()
+  }
+
+  @JavascriptInterface
+  fun notifyReady() {
+    onAppReady()
   }
 }
 
@@ -636,10 +686,11 @@ class AndroidMediaBridge(
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun QuranWebView(
-  initialThemeMode: String = "dark",
+  initialThemeMode: String = "sepia-light",
   onRequestIntercept: (Uri) -> WebResourceResponse?,
   onWebViewCreated: (WebView) -> Unit,
   onPageReady: () -> Unit = {},
+  onJsReady: () -> Unit = {},
   onThemeModeChanged: (String) -> Unit = {},
   onRequestTemporaryLocation: () -> Unit = {},
   onUpdateMediaNotification: (Int, Int, String, String, String, Boolean, Long, Long, Double) -> Unit = { _, _, _, _, _, _, _, _, _ -> },
@@ -649,14 +700,15 @@ fun QuranWebView(
   AndroidView(
     modifier = modifier
       .fillMaxSize()
+      .safeDrawingPadding()
       .imePadding(),
     factory = { context ->
       val startBgHex = when (initialThemeMode) {
-        "light" -> "#F3EFE6"
-        "sepia-light" -> "#EFE4CA"
-        "sepia-dark" -> "#15120F"
-        else -> "#070C10"
+        "light" -> "#F6F0E4"
+        "sepia-light" -> "#E9DFC9"
+        else -> "#12100D"
       }
+      var lastInsetsJs = "window.__pendingInsets={top:0,right:0,bottom:0,left:0}; window.__setInsets && window.__setInsets(window.__pendingInsets);"
       WebView(context).apply {
         setBackgroundColor(AndroidColor.parseColor(startBgHex))
         overScrollMode = android.view.View.OVER_SCROLL_NEVER
@@ -670,14 +722,47 @@ fun QuranWebView(
           mediaPlaybackRequiresUserGesture = false
           cacheMode = WebSettings.LOAD_DEFAULT
           mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+          useWideViewPort = true
+          loadWithOverviewMode = false
+          setSupportZoom(false)
+          builtInZoomControls = false
+          displayZoomControls = false
+          textZoom = 100
         }
 
+        ViewCompat.setOnApplyWindowInsetsListener(this) { view, windowInsets ->
+          val insets = windowInsets.getInsets(
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+          )
+          val density = view.resources.displayMetrics.density.coerceAtLeast(1f)
+          val topDp = insets.top / density
+          val rightDp = insets.right / density
+          val bottomDp = insets.bottom / density
+          val leftDp = insets.left / density
+          lastInsetsJs = "window.__pendingInsets={top:$topDp,right:$rightDp,bottom:$bottomDp,left:$leftDp}; window.__setInsets && window.__setInsets(window.__pendingInsets);"
+          (view as? WebView)?.evaluateJavascript(lastInsetsJs, null)
+          windowInsets
+        }
+        ViewCompat.requestApplyInsets(this)
+
+        val contextIsNight = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         addJavascriptInterface(
-          AndroidThemeBridge { mode ->
-            post { onThemeModeChanged(mode) }
-          },
+          AndroidThemeBridge(
+            onThemeUpdate = { mode ->
+              post { onThemeModeChanged(mode) }
+            },
+            onQueryNightMode = {
+              (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+            },
+            onAppReady = {
+              post { onJsReady() }
+            }
+          ),
           "AndroidThemeBridge"
         )
+        if (contextIsNight && initialThemeMode == "sepia-light") {
+          onThemeModeChanged("sepia-dark")
+        }
         addJavascriptInterface(
           AndroidLocationBridge {
             post { onRequestTemporaryLocation() }
@@ -731,6 +816,7 @@ fun QuranWebView(
 
           override fun onPageFinished(view: WebView, url: String) {
             super.onPageFinished(view, url)
+            view.evaluateJavascript(lastInsetsJs, null)
             onPageReady()
           }
 
@@ -761,10 +847,9 @@ fun QuranSplashOverlay(
   val isLight = themeMode == "light" || themeMode == "sepia-light"
   val isSepiaDark = themeMode == "sepia-dark"
   val gradientColors = when (themeMode) {
-    "light" -> listOf(Color(0xFFFAF6EE), AlabasterBg, Color(0xFFEBE4D4))
-    "sepia-light" -> listOf(Color(0xFFFAF2DE), Color(0xFFEFE4CA), Color(0xFFE7D8B6))
-    "sepia-dark" -> listOf(Color(0xFF1B1713), EspressoSepiaBg, Color(0xFF120F0C))
-    else -> listOf(Color(0xFF0A161D), ObsidianBg, Color(0xFF091217))
+    "light" -> listOf(Color(0xFFFCF8F0), Color(0xFFF6F0E4), Color(0xFFEBE2D1))
+    "sepia-light" -> listOf(Color(0xFFF1E8D6), Color(0xFFE9DFC9), Color(0xFFDFD2B8))
+    else -> listOf(Color(0xFF1C1814), Color(0xFF12100D), Color(0xFF0E0C0A))
   }
   val titleColor = when {
     isLight -> AlabasterText
@@ -855,12 +940,12 @@ fun QuranSplashOverlay(
       Spacer(modifier = Modifier.height(6.dp))
 
       Text(
-        text = "OFFLINE EDITION · v3.5",
+        text = "THE LEAF AND THE MARGIN · v5.0",
         fontFamily = PlusJakartaSansFontFamily,
         color = goldColor,
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 2.2.sp
+        letterSpacing = 1.6.sp
       )
 
       Spacer(modifier = Modifier.height(26.dp))
@@ -918,7 +1003,7 @@ fun QuranExplorerShellPreview() {
       ) {
         Column(modifier = Modifier.padding(16.dp)) {
           Text(
-            text = "Quran Explorer v3.5",
+            text = "Quran Explorer v5.0",
             style = MaterialTheme.typography.titleMedium,
             color = ChampagneGold,
             fontWeight = FontWeight.Bold

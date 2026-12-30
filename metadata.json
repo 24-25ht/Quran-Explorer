@@ -1,6 +1,6 @@
 {
   "name": "Quran Explorer",
-  "description": "Complete offline Quran application with Arabic recitation, word-by-word analysis, translations, tafsir, bookmarks, prayer tracker, and service worker caching.",
+  "description": "Offline-first Holy Quran Mushaf & Study Studio (v4.0) with Easy Read 604-page book view, adaptive SVG Surah headdresses, system-synced Sepia mode, auto-scroll, color-coded bookmark ribbons, page revision tracking, Tajweed, WBW, Tafsir, and prayer times.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
